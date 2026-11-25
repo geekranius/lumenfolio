@@ -7,6 +7,8 @@ import { Reveal } from '../components/Reveal'
 import { GalleryCard } from '../components/GalleryCard'
 import { EmbedBlock } from '../components/EmbedBlock'
 import { Marquee } from '../components/Marquee'
+import { TestimonialsSection } from '../components/Testimonials'
+import { ContactSection } from '../components/ContactSection'
 import type { Gallery, Post, EventItem } from '../types'
 import { formatDate } from '../lib/image'
 
@@ -244,6 +246,9 @@ export function Home() {
           </div>
         </section>
       ) : null}
+
+      <TestimonialsSection />
+      <ContactSection />
     </div>
   )
 }

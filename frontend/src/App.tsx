@@ -26,6 +26,8 @@ import { PagesAdmin } from './admin/PagesAdmin'
 import { Settings } from './admin/Settings'
 import { Design } from './admin/Design'
 import { Mcp } from './admin/Mcp'
+import { Messages } from './admin/Messages'
+import { TestimonialsAdmin } from './admin/TestimonialsAdmin'
 
 export default function App() {
   return (
@@ -66,6 +68,8 @@ export default function App() {
             <Route path="settings" element={<Settings />} />
             <Route path="design" element={<Design />} />
             <Route path="mcp" element={<Mcp />} />
+            <Route path="messages" element={<Messages />} />
+            <Route path="testimonials" element={<TestimonialsAdmin />} />
           </Route>
         </Routes>
       </BrowserRouter>

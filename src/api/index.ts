@@ -11,6 +11,8 @@ import search from './search'
 import rapidraw from './rapidraw'
 import files from './files'
 import design from './design'
+import contact from './contact'
+import testimonials from './testimonials'
 import { requireAdmin } from '../lib/auth'
 import { json } from '../lib/helpers'
 
@@ -26,6 +28,8 @@ api.route('/pages', pages)
 api.route('/search', search)
 api.route('/rapidraw', rapidraw)
 api.route('/design', design)
+api.route('/contact', contact)
+api.route('/testimonials', testimonials)
 api.route('/admin/files', files) // PUT/DELETE /api/admin/files/*
 
 // MCP connection info for the admin panel (protected).

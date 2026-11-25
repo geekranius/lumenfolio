@@ -50,6 +50,8 @@ const hr: Dict = {
   'admin.settings': 'Postavke',
   'admin.logout': 'Odjava',
   'admin.viewSite': 'Pogledaj site',
+  'admin.messages': 'Poruke',
+  'admin.testimonials': 'Preporuke',
 }
 
 const en: Dict = {
@@ -100,6 +102,8 @@ const en: Dict = {
   'admin.settings': 'Settings',
   'admin.logout': 'Log out',
   'admin.viewSite': 'View site',
+  'admin.messages': 'Messages',
+  'admin.testimonials': 'Testimonials',
 }
 
 const dicts: Record<Locale, Dict> = { hr, en }
