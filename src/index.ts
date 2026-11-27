@@ -79,6 +79,28 @@ app.get('/sitemap.xml', async (c) => {
   })
 })
 
+// RSS feed for stories (galleries with a written body).
+app.get('/rss.xml', async (c) => {
+  const origin = new URL(c.req.url).origin
+  const site = await getSite(c.env)
+  const { results: gals } = await c.env.DB.prepare(
+    "SELECT id, slug, title, description, cover_image_id, updated_at, created_at FROM galleries WHERE status = 'published' AND body IS NOT NULL AND body != '' ORDER BY COALESCE(updated_at, created_at) DESC LIMIT 40",
+  ).all<{ id: string; slug: string; title: string; description: string | null; cover_image_id: string | null; updated_at: string | null; created_at: string | null }>()
+  const esc = (v: string) => v.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[ch] as string))
+  const items = (gals || [])
+    .map((g) => {
+      const link = `${origin}/gallery/${g.slug}`
+      const date = new Date(g.updated_at || g.created_at || Date.now()).toUTCString()
+      const enclosure = g.cover_image_id
+        ? `<enclosure url="${esc(`${origin}/files/galleries/${g.id}/${g.cover_image_id}/640.webp`)}" type="image/webp" />`
+        : ''
+      return `<item><title>${esc(g.title)}</title><link>${esc(link)}</link><guid>${esc(link)}</guid><pubDate>${date}</pubDate><description>${esc(g.description || '')}</description>${enclosure}</item>`
+    })
+    .join('')
+  const rss = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>${esc(site.name)}</title><link>${esc(origin)}</link><description>${esc(site.tagline)}</description>${items}</channel></rss>`
+  return c.body(rss, 200, { 'content-type': 'application/rss+xml; charset=utf-8', 'cache-control': 'public, max-age=3600' })
+})
+
 // Static assets (js/css/fonts/etc.) + SPA navigation with server-rendered meta tags.
 app.all('*', async (c) => {
   const url = new URL(c.req.url)
@@ -224,6 +246,7 @@ function injectMeta(html: string, meta: Meta): string {
   if (meta.keywords) tags.push(`<meta name="keywords" content="${escapeHtml(meta.keywords)}">`)
   tags.push('<meta name="robots" content="index,follow,max-image-preview:large">')
   tags.push(`<link rel="canonical" href="${escapeHtml(meta.url)}">`)
+  tags.push('<link rel="alternate" type="application/rss+xml" title="RSS" href="/rss.xml">')
   if (meta.title) tags.push(`<meta property="og:title" content="${escapeHtml(meta.title)}">`)
   if (meta.description) tags.push(`<meta property="og:description" content="${escapeHtml(meta.description)}">`)
   tags.push(`<meta property="og:type" content="${meta.type}">`)

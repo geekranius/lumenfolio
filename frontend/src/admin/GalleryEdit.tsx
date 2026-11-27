@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { ArrowLeft, ArrowUp, ArrowDown, Trash2, Sparkles, Save } from 'lucide-react'
+import { ArrowLeft, ArrowUp, ArrowDown, Trash2, Sparkles, Save, Star } from 'lucide-react'
 import { useSite } from '../store'
 import { api } from '../api'
 import { Loading } from '../components/ui'
@@ -85,6 +85,11 @@ export function GalleryEdit() {
     await api.put(`/api/images/admin/${imageId}`, { caption })
   }
 
+  const setCover = async (imageId: string) => {
+    await api.put(`/api/galleries/admin/${id}`, { cover_image_id: imageId })
+    setGallery((g) => (g ? { ...g, cover_image_id: imageId } : g))
+  }
+
   if (loading) return <Loading />
   if (!gallery) return <div className="empty">Galerija nije pronađena.</div>
 
@@ -145,7 +150,10 @@ export function GalleryEdit() {
       <div className="masonry">
         {images.map((img, i) => (
           <div className="masonry-item" key={img.id}>
-            <div className="panel" style={{ padding: 12 }}>
+            <div className="panel" style={{ padding: 12, position: 'relative' }}>
+              {gallery.cover_image_id === img.id ? (
+                <span style={{ position: 'absolute', top: 18, left: 18, zIndex: 2, background: 'var(--accent)', color: '#0b0b0d', fontSize: '0.7rem', fontWeight: 600, padding: '3px 8px', borderRadius: 6 }}>★ Naslovna</span>
+              ) : null}
               <img src={img.placeholder} alt="" loading="lazy" style={{ width: '100%', borderRadius: 10 }} />
               <input
                 className="input"
@@ -160,6 +168,14 @@ export function GalleryEdit() {
                 </button>
                 <button className="icon-btn" style={{ width: 32, height: 32 }} onClick={() => move(i, 1)} disabled={i === images.length - 1}>
                   <ArrowDown size={15} />
+                </button>
+                <button
+                  className="icon-btn"
+                  style={{ width: 32, height: 32, color: gallery.cover_image_id === img.id ? 'var(--accent)' : undefined }}
+                  onClick={() => setCover(img.id)}
+                  title="Postavi kao naslovnu"
+                >
+                  <Star size={15} fill={gallery.cover_image_id === img.id ? 'currentColor' : 'none'} />
                 </button>
                 <button className="icon-btn" style={{ width: 32, height: 32, marginLeft: 'auto', color: '#e06a6a' }} onClick={() => removeImage(img.id)}>
                   <Trash2 size={15} />

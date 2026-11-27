@@ -1,6 +1,7 @@
+import { useEffect, useState } from 'react'
 import { Navigate, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { LayoutDashboard, Upload, Images, CalendarDays, FileText, File, Settings, LogOut, ExternalLink, Palette, Bot, Mail, Quote } from 'lucide-react'
-import { auth } from '../api'
+import { api, auth } from '../api'
 import { useSite } from '../store'
 
 export function RequireAuth({ children }: { children: React.ReactNode }) {
@@ -11,6 +12,14 @@ export function RequireAuth({ children }: { children: React.ReactNode }) {
 export function AdminLayout() {
   const { site, t } = useSite()
   const navigate = useNavigate()
+  const [unread, setUnread] = useState(0)
+
+  useEffect(() => {
+    api
+      .get<{ unread: number }>('/api/contact/admin/unread')
+      .then((r) => setUnread(r.unread || 0))
+      .catch(() => {})
+  }, [])
 
   const links = [
     { to: '/admin/dashboard', icon: LayoutDashboard, label: t('admin.dashboard') },
@@ -42,6 +51,7 @@ export function AdminLayout() {
           <NavLink key={l.to} to={l.to} end className={({ isActive }) => `admin-link ${isActive ? 'active' : ''}`}>
             <l.icon size={18} />
             <span className="link-label">{l.label}</span>
+            {l.to === '/admin/messages' && unread > 0 ? <span className="admin-badge">{unread}</span> : null}
           </NavLink>
         ))}
         <a className="admin-link" href="/" target="_blank" rel="noopener noreferrer" style={{ marginTop: 'auto' }}>
