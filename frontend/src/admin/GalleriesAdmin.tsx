@@ -66,7 +66,7 @@ export function GalleriesAdmin() {
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontWeight: 600 }}>{g.title}</div>
                 <div className="muted" style={{ fontSize: '0.82rem' }}>
-                  {formatDate(g.event_date, locale)} · {g.image_count} foto
+                  {formatDate(g.event_date, locale)} · {g.image_count} foto · {g.views || 0} pregleda
                   {g.status === 'draft' ? ' · skica' : ''}
                 </div>
               </div>

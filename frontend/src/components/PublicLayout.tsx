@@ -3,6 +3,7 @@ import { Outlet } from 'react-router-dom'
 import { Nav } from './Nav'
 import { Footer } from './Footer'
 import { ScrollProgress } from './ScrollProgress'
+import { BackToTop } from './BackToTop'
 import { useSite } from '../store'
 import { api } from '../api'
 import type { PageItem } from '../types'
@@ -36,6 +37,7 @@ export function PublicLayout() {
         <Outlet />
       </main>
       <Footer pages={pages} />
+      <BackToTop />
     </>
   )
 }

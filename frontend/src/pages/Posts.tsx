@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom'
 import { useSite } from '../store'
 import { api } from '../api'
 import { Reveal } from '../components/Reveal'
-import { Loading, Empty } from '../components/ui'
+import { Empty } from '../components/ui'
+import { SkeletonCards } from '../components/Skeletons'
 import { SignalPageHeader } from '../components/SignalPageHeader'
 import type { Gallery, Post } from '../types'
 import { formatDate } from '../lib/image'
@@ -39,7 +40,7 @@ export function Posts() {
         />
 
         {loading ? (
-          <Loading />
+          <SkeletonCards count={6} />
         ) : useStories ? (
           <div className="signal-story-grid">
             {stories.map((s, i) => (

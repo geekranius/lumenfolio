@@ -1065,3 +1065,10 @@ a.contact-line:hover { color: var(--accent); }
 .testimonial figcaption span { font-size: 0.82rem; }
 .t-avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; flex: none; }
 .t-avatar-fallback { display: grid; place-items: center; background: var(--surface-2); color: var(--accent); font-weight: 600; font-family: var(--font-display); font-size: 1.2rem; }
+
+/* ---------- Skeletons & back-to-top (added) ---------- */
+.skeleton { background: linear-gradient(90deg, var(--surface) 25%, var(--surface-2) 50%, var(--surface) 75%); background-size: 200% 100%; animation: lfshimmer 1.4s ease-in-out infinite; border-radius: var(--radius); }
+.skeleton-tile { width: 100%; margin-bottom: 16px; }
+@keyframes lfshimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.back-to-top { position: fixed; right: 24px; bottom: 24px; z-index: 90; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--border-strong); background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--text); display: grid; place-items: center; box-shadow: var(--shadow); transition: transform 0.2s, border-color 0.2s, color 0.2s; }
+.back-to-top:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }

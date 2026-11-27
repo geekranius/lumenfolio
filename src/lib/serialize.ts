@@ -15,6 +15,7 @@ export interface GalleryRow {
   context?: string | null
   body?: string | null
   show_exif?: number
+  views?: number
   sort_order: number
   status: string
   created_at: string
@@ -36,6 +37,7 @@ export function mapGallery(env: Env, row: GalleryRow): Gallery {
     context: row.context ?? null,
     body: row.body ?? null,
     show_exif: Boolean(row.show_exif),
+    views: row.views ?? 0,
     sort_order: row.sort_order,
     status: row.status,
     created_at: row.created_at,

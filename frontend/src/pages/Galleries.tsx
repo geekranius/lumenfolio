@@ -4,7 +4,8 @@ import { api } from '../api'
 import { GalleryCard } from '../components/GalleryCard'
 import { Reveal } from '../components/Reveal'
 import { SignalPageHeader } from '../components/SignalPageHeader'
-import { Loading, Empty } from '../components/ui'
+import { Empty } from '../components/ui'
+import { SkeletonCards } from '../components/Skeletons'
 import type { Gallery } from '../types'
 
 export function Galleries() {
@@ -44,7 +45,7 @@ export function Galleries() {
         />
 
         {loading ? (
-          <Loading />
+          <SkeletonCards count={9} />
         ) : galleries.length === 0 ? (
           <Empty label={t('common.empty')} />
         ) : (

@@ -36,6 +36,11 @@ app.get('/:slug', async (c) => {
 
   if (!gallery) return json({ error: 'Galerija nije pronađena.' }, 404)
 
+  // Best-effort view counter.
+  c.executionCtx.waitUntil(
+    c.env.DB.prepare('UPDATE galleries SET views = COALESCE(views, 0) + 1 WHERE id = ?').bind(gallery.id).run(),
+  )
+
   const { results } = await c.env.DB.prepare(
     'SELECT * FROM images WHERE gallery_id = ? ORDER BY sort_order ASC, created_at ASC',
   )

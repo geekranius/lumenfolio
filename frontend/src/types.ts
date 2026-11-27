@@ -43,6 +43,7 @@ export interface Gallery {
   context?: string | null
   body?: string | null
   show_exif?: boolean
+  views?: number
   sort_order: number
   status: string
   created_at: string
