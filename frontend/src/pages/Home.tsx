@@ -51,6 +51,8 @@ export function Home() {
     undefined,
   )
   const stories = galleries.filter((gallery) => gallery.body && gallery.body.trim())
+  const featuredGalleries = galleries.filter((gallery) => gallery.featured)
+  const homeGalleries = featuredGalleries.length ? featuredGalleries : galleries
   const number = new Intl.NumberFormat(locale === 'en' ? 'en-GB' : 'hr-HR')
 
   return (
@@ -169,7 +171,7 @@ export function Home() {
             </div>
 
             <div className="signal-gallery-grid">
-              {galleries.slice(0, 8).map((gallery, i) => (
+              {homeGalleries.slice(0, 8).map((gallery, i) => (
                 <div className={`signal-gallery-cell signal-gallery-cell-${i + 1}`} key={gallery.id}>
                   <Reveal delay={(i % 3) * 60}>
                     <GalleryCard gallery={gallery} locale={locale} variant={i === 0 ? 'feature' : i < 3 ? 'compact' : 'standard'} />

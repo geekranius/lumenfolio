@@ -29,7 +29,7 @@ app.get('/:slug', async (c) => {
     `SELECT g.*,
        (SELECT COUNT(*) FROM images i WHERE i.gallery_id = g.id) AS image_count,
        (SELECT i.exif FROM images i WHERE i.id = g.cover_image_id) AS cover_exif
-     FROM galleries g WHERE g.slug = ? AND g.status = 'published'`,
+     FROM galleries g WHERE g.slug = ? AND g.status IN ('published', 'unlisted')`,
   )
     .bind(slug)
     .first<GalleryRow>()
@@ -113,7 +113,7 @@ app.put('/admin/:id', requireAdmin, async (c) => {
   if (!existing) return json({ error: 'Nije pronađeno.' }, 404)
 
   await c.env.DB.prepare(
-    `UPDATE galleries SET title = ?, description = ?, body = ?, context = ?, event_date = ?, event_end_date = ?, location = ?, tags = ?, cover_image_id = ?, show_exif = ?, sort_order = ?, status = ?, updated_at = ? WHERE id = ?`,
+    `UPDATE galleries SET title = ?, description = ?, body = ?, context = ?, event_date = ?, event_end_date = ?, location = ?, tags = ?, cover_image_id = ?, show_exif = ?, featured = ?, sort_order = ?, status = ?, updated_at = ? WHERE id = ?`,
   )
     .bind(
       body.title ?? existing.title,
@@ -126,6 +126,7 @@ app.put('/admin/:id', requireAdmin, async (c) => {
       JSON.stringify(Array.isArray(body.tags) ? body.tags : jsonArr(existing.tags)),
       body.cover_image_id ?? existing.cover_image_id ?? null,
       body.show_exif !== undefined ? (body.show_exif ? 1 : 0) : (existing.show_exif ? 1 : 0),
+      body.featured !== undefined ? (body.featured ? 1 : 0) : (existing.featured ? 1 : 0),
       body.sort_order ?? existing.sort_order,
       body.status ?? existing.status,
       nowIso(),

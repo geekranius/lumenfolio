@@ -21,6 +21,8 @@ export function GalleryEdit() {
   const [location, setLocation] = useState('')
   const [tags, setTags] = useState('')
   const [showExif, setShowExif] = useState(false)
+  const [status, setStatus] = useState('published')
+  const [featured, setFeatured] = useState(false)
 
   const load = async () => {
     setLoading(true)
@@ -34,6 +36,8 @@ export function GalleryEdit() {
       setLocation(g.location || '')
       setTags((g.tags || []).join(', '))
       setShowExif(!!g.show_exif)
+      setStatus(g.status || 'published')
+      setFeatured(!!g.featured)
       api
         .get<ImageItem[]>(`/api/images?gallery=${g.id}`)
         .then(setImages)
@@ -54,6 +58,8 @@ export function GalleryEdit() {
       location: location || null,
       tags: tags.split(',').map((s) => s.trim()).filter(Boolean),
       show_exif: showExif,
+      status,
+      featured,
     })
     alert('Spremljeno.')
     load()
@@ -143,6 +149,20 @@ export function GalleryEdit() {
         <div className="field" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <input type="checkbox" checked={showExif} onChange={(e) => setShowExif(e.target.checked)} />
           <label style={{ margin: 0 }}>Prikaži EXIF podatke (kamera, objektiv, postavke)</label>
+        </div>
+        <div className="row">
+          <div className="field">
+            <label>Status</label>
+            <select className="select" value={status} onChange={(e) => setStatus(e.target.value)}>
+              <option value="published">Objavljeno</option>
+              <option value="unlisted">Nenalisto (dostupno samo preko linka)</option>
+              <option value="draft">Skica (skriveno)</option>
+            </select>
+          </div>
+          <div className="field" style={{ display: 'flex', alignItems: 'center', gap: 10, paddingTop: 26 }}>
+            <input type="checkbox" checked={featured} onChange={(e) => setFeatured(e.target.checked)} />
+            <label style={{ margin: 0 }}>Istaknuta na početnoj</label>
+          </div>
         </div>
       </div>
 

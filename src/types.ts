@@ -69,6 +69,7 @@ export interface Gallery {
   body?: string | null
   show_exif?: boolean
   views?: number
+  featured?: boolean
   sort_order: number
   status: string
   created_at: string
