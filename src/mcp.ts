@@ -262,18 +262,15 @@ async function callTool(env: Env, name: string, args: any): Promise<string> {
 }
 
 export async function handleMcp(c: any): Promise<Response> {
+  // This server has no SSE stream, so per the MCP Streamable HTTP spec a GET must get 405.
+  // Any 200 here makes clients treat it as a dropped stream and reconnect about once a second.
+  if (c.req.method !== 'POST') return new Response(null, { status: 405, headers: { allow: 'POST' } })
+
   const env = c.env as Env
   // Accept the key via Authorization header OR ?key= / ?apiKey= query param.
   const token = getBearer(c.req.raw) || c.req.query('key') || c.req.query('apiKey') || ''
   const authed = Boolean(token) && ((env.MCP_API_KEY && token === env.MCP_API_KEY) || (await verifyToken(token, env)))
   if (!authed) return rpcError(null, -32001, 'Unauthorized: send Authorization: Bearer <MCP_API_KEY>')
-
-  if (c.req.method === 'GET') {
-    return new Response(
-      JSON.stringify({ name: 'lumenfolio', version: '1.0.0', transport: 'streamable-http', tools: toolDefs.map((t) => t.name) }),
-      { headers: { 'content-type': 'application/json' } },
-    )
-  }
 
   const body = await c.req.json().catch(() => null)
   if (!body || body.jsonrpc !== '2.0') return rpcError(null, -32700, 'Parse error')
